@@ -1,0 +1,19 @@
+{
+  "name": "InsightBoard",
+  "short_name": "InsightBoard",
+  "description": "Premium static analytics dashboard built with HTML5 and CSS3",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#111827",
+  "lang": "en",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/favicon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

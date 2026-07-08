@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View events, meetings, and deadlines on InsightBoard.">
+  <meta name="keywords" content="analytics dashboard, HTML5, CSS3, static UI, SaaS dashboard">
+  <meta name="author" content="Roboticela">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#111827">
+  <meta name="robots" content="index, follow">
+  <title>Calendar — InsightBoard</title>
+  <link rel="canonical" href="https://insightboard.roboticela.com/calendar.html">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insightboard.roboticela.com/calendar.html">
+  <meta property="og:title" content="Calendar — InsightBoard">
+  <meta property="og:description" content="View events, meetings, and deadlines on InsightBoard.">
+  <meta property="og:site_name" content="InsightBoard">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="radio" name="theme" id="theme-light" class="theme-switch__input" value="light">
+  <input type="radio" name="theme" id="theme-dark" class="theme-switch__input" value="dark">
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__header">
+        <a href="index.html" aria-label="InsightBoard home">
+          <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light sidebar__logo" width="36" height="36">
+          <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark sidebar__logo" width="36" height="36">
+        </a>
+        <a href="index.html" class="sidebar__brand">InsightBoard</a>
+        <a href="#" class="sidebar__close" aria-label="Close navigation menu">✕</a>
+      </div>
+      <nav class="sidebar__nav" aria-label="Dashboard navigation">
+        <span class="sidebar__section-label">Main</span>
+        <a href="index.html" class="sidebar__link">
+          <span class="icon icon--dashboard" style="--icon-size: 20px" aria-hidden="true"></span>
+          Dashboard
+        </a>
+        <a href="analytics.html" class="sidebar__link">
+          <span class="icon icon--analytics" style="--icon-size: 20px" aria-hidden="true"></span>
+          Analytics
+        </a>
+        <a href="customers.html" class="sidebar__link">
+          <span class="icon icon--customers" style="--icon-size: 20px" aria-hidden="true"></span>
+          Customers
+        </a>
+        <a href="projects.html" class="sidebar__link">
+          <span class="icon icon--projects" style="--icon-size: 20px" aria-hidden="true"></span>
+          Projects
+        </a>
+        <a href="invoices.html" class="sidebar__link">
+          <span class="icon icon--invoices" style="--icon-size: 20px" aria-hidden="true"></span>
+          Invoices
+        </a>
+        <span class="sidebar__section-label">Insights</span>
+        <a href="reports.html" class="sidebar__link">
+          <span class="icon icon--reports" style="--icon-size: 20px" aria-hidden="true"></span>
+          Reports
+        </a>
+        <a href="calendar.html" class="sidebar__link sidebar__link--active" aria-current="page">
+          <span class="icon icon--calendar" style="--icon-size: 20px" aria-hidden="true"></span>
+          Calendar
+        </a>
+        <a href="messages.html" class="sidebar__link">
+          <span class="icon icon--messages" style="--icon-size: 20px" aria-hidden="true"></span>
+          Messages
+        </a>
+        <a href="notifications.html" class="sidebar__link">
+          <span class="icon icon--notifications" style="--icon-size: 20px" aria-hidden="true"></span>
+          Notifications
+        </a>
+        <a href="team.html" class="sidebar__link">
+          <span class="icon icon--team" style="--icon-size: 20px" aria-hidden="true"></span>
+          Team
+        </a>
+        <a href="files.html" class="sidebar__link">
+          <span class="icon icon--files" style="--icon-size: 20px" aria-hidden="true"></span>
+          Files
+        </a>
+        <span class="sidebar__section-label">System</span>
+        <a href="settings.html" class="sidebar__link">
+          <span class="icon icon--settings" style="--icon-size: 20px" aria-hidden="true"></span>
+          Settings
+        </a>
+        <a href="help.html" class="sidebar__link">
+          <span class="icon icon--help" style="--icon-size: 20px" aria-hidden="true"></span>
+          Help
+        </a>
+        <div class="theme-switch theme-switch--sidebar" role="radiogroup" aria-label="Color theme">
+          <label for="theme-light" class="theme-switch__btn">
+            <span class="icon icon--sun" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Light</span>
+          </label>
+          <label for="theme-dark" class="theme-switch__btn">
+            <span class="icon icon--moon" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Dark</span>
+          </label>
+        </div>
+        <a href="index.html" class="sidebar__link sidebar__link--logout">
+          <span class="icon icon--logout" style="--icon-size: 20px" aria-hidden="true"></span>
+          Log Out
+        </a>
+      </nav>
+      <div class="sidebar__footer"><p>InsightBoard v1.0.0</p></div>
+    </aside>
+
+    <a href="#" class="sidebar-overlay" aria-hidden="true" tabindex="-1"></a>
+
+    <header class="topnav" role="banner">
+      <div class="topnav__left">
+        <a href="#sidebar" class="topnav__menu-toggle" aria-label="Open navigation menu">
+          <span class="icon icon--menu" style="--icon-size: 20px" aria-hidden="true"></span>
+        </a>
+        <nav class="topnav__breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Workspace</a>
+          <span class="topnav__breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="topnav__breadcrumb-current">Calendar</span>
+        </nav>
+        <div class="topnav__search" role="search">
+          <span class="icon icon--search topnav__search-icon" style="--icon-size: 18px" aria-hidden="true"></span>
+          <label for="search" class="sr-only">Search dashboard</label>
+          <input type="search" id="search" class="topnav__search-input" placeholder="Search metrics, reports, team…" autocomplete="off">
+        </div>
+      </div>
+      <div class="topnav__right">
+        <time class="topnav__date" datetime="2026-07-08">Wednesday, July 8, 2026</time>
+        <div class="topnav__workspace" aria-label="Current workspace">
+          <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light" width="20" height="20">
+          <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark" width="20" height="20">
+          <span>NovaScale</span>
+        </div>
+        <div class="theme-switch" role="radiogroup" aria-label="Color theme">
+          <label for="theme-light" class="theme-switch__btn">
+            <span class="icon icon--sun" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Light</span>
+          </label>
+          <label for="theme-dark" class="theme-switch__btn">
+            <span class="icon icon--moon" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Dark</span>
+          </label>
+        </div>
+        <a href="notifications.html" class="topnav__icon-btn topnav__icon-btn--notify" aria-label="Notifications, 3 unread">
+          <span class="icon icon--notifications" style="--icon-size: 20px" aria-hidden="true"></span>
+          <span class="topnav__badge-dot" aria-hidden="true"></span>
+        </a>
+        <a href="messages.html" class="topnav__icon-btn" aria-label="Messages">
+          <span class="icon icon--messages" style="--icon-size: 20px" aria-hidden="true"></span>
+        </a>
+        <div class="topnav__profile" role="group" aria-label="User profile">
+          <div class="topnav__avatar" aria-hidden="true">MR</div>
+          <div class="topnav__profile-info">
+            <div class="topnav__profile-name">Maya Rivera</div>
+            <div class="topnav__profile-role">Product Lead</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="main-content">
+      <div class="main__inner">
+
+        <section class="page-hero" aria-labelledby="page-heading">
+          <div>
+            <h1 class="page-hero__title" id="page-heading">Calendar</h1>
+            <p class="page-hero__subtitle">Schedule overview for July 2026 with meetings, deadlines, and team events.</p>
+          </div>
+        </section>
+        <div class="calendar"><div class="calendar__header"><span class="calendar__month">July 2026</span><div class="calendar__nav" aria-hidden="true"><span class="calendar__nav-btn">←</span><span class="calendar__nav-btn">→</span></div></div>
+          <div class="calendar__grid" role="grid" aria-label="July 2026 calendar">
+            <div class="calendar__weekday" role="columnheader">Sun</div><div class="calendar__weekday" role="columnheader">Mon</div><div class="calendar__weekday" role="columnheader">Tue</div><div class="calendar__weekday" role="columnheader">Wed</div><div class="calendar__weekday" role="columnheader">Thu</div><div class="calendar__weekday" role="columnheader">Fri</div><div class="calendar__weekday" role="columnheader">Sat</div>
+            <div class="calendar__day calendar__day--muted" role="gridcell">29</div><div class="calendar__day calendar__day--muted" role="gridcell">30</div><div class="calendar__day" role="gridcell">1</div><div class="calendar__day calendar__day--event" role="gridcell">2</div><div class="calendar__day" role="gridcell">3</div><div class="calendar__day" role="gridcell">4</div><div class="calendar__day calendar__day--event" role="gridcell">5</div>
+            <div class="calendar__day" role="gridcell">6</div><div class="calendar__day" role="gridcell">7</div><div class="calendar__day calendar__day--today calendar__day--event" role="gridcell" aria-current="date">8</div><div class="calendar__day" role="gridcell">9</div><div class="calendar__day calendar__day--event" role="gridcell">10</div><div class="calendar__day" role="gridcell">11</div><div class="calendar__day" role="gridcell">12</div><div class="calendar__day" role="gridcell">13</div>
+            <div class="calendar__day calendar__day--event" role="gridcell">14</div><div class="calendar__day" role="gridcell">15</div><div class="calendar__day" role="gridcell">16</div><div class="calendar__day" role="gridcell">17</div><div class="calendar__day" role="gridcell">18</div><div class="calendar__day" role="gridcell">19</div><div class="calendar__day calendar__day--event" role="gridcell">20</div>
+            <div class="calendar__day" role="gridcell">21</div><div class="calendar__day" role="gridcell">22</div><div class="calendar__day" role="gridcell">23</div><div class="calendar__day" role="gridcell">24</div><div class="calendar__day" role="gridcell">25</div><div class="calendar__day" role="gridcell">26</div><div class="calendar__day" role="gridcell">27</div>
+            <div class="calendar__day" role="gridcell">28</div><div class="calendar__day" role="gridcell">29</div><div class="calendar__day" role="gridcell">30</div><div class="calendar__day" role="gridcell">31</div><div class="calendar__day calendar__day--muted" role="gridcell">1</div><div class="calendar__day calendar__day--muted" role="gridcell">2</div>
+          </div>
+          <div class="calendar__events"><div class="calendar__event"><span class="calendar__event-dot calendar__event-dot--meeting" aria-hidden="true"></span> Team standup — 9:00 AM</div><div class="calendar__event"><span class="calendar__event-dot calendar__event-dot--deadline" aria-hidden="true"></span> Sprint review — 2:00 PM</div><div class="calendar__event"><span class="calendar__event-dot calendar__event-dot--review" aria-hidden="true"></span> Client demo — 4:30 PM</div><div class="calendar__event"><span class="calendar__event-dot calendar__event-dot--meeting" aria-hidden="true"></span> Q3 planning — Jul 10, 2:00 PM</div></div>
+        </div>
+        <footer class="site-footer" role="contentinfo">
+          <div class="site-footer__inner">
+            <div class="site-footer__top">
+              <div class="flex items-center gap-3">
+                <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light" width="28" height="28">
+                <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark" width="28" height="28">
+                <span class="font-semibold">InsightBoard</span>
+              </div>
+              <nav class="site-footer__nav" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="docs/">Documentation</a>
+                <a href="help.html">Help</a>
+                <a href="settings.html">Settings</a>
+              </nav>
+            </div>
+            <div class="site-footer__bottom">
+              <p>© 2026 InsightBoard. Made by <a href="https://roboticela.com">Roboticela</a>. All rights reserved.</p>
+              <span class="site-footer__version">v1.0.0</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and manage billing invoices on InsightBoard.">
+  <meta name="keywords" content="analytics dashboard, HTML5, CSS3, static UI, SaaS dashboard">
+  <meta name="author" content="Roboticela">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#111827">
+  <meta name="robots" content="index, follow">
+  <title>Invoices — InsightBoard</title>
+  <link rel="canonical" href="https://insightboard.roboticela.com/invoices.html">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insightboard.roboticela.com/invoices.html">
+  <meta property="og:title" content="Invoices — InsightBoard">
+  <meta property="og:description" content="View and manage billing invoices on InsightBoard.">
+  <meta property="og:site_name" content="InsightBoard">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="radio" name="theme" id="theme-light" class="theme-switch__input" value="light">
+  <input type="radio" name="theme" id="theme-dark" class="theme-switch__input" value="dark">
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__header">
+        <a href="index.html" aria-label="InsightBoard home">
+          <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light sidebar__logo" width="36" height="36">
+          <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark sidebar__logo" width="36" height="36">
+        </a>
+        <a href="index.html" class="sidebar__brand">InsightBoard</a>
+        <a href="#" class="sidebar__close" aria-label="Close navigation menu">✕</a>
+      </div>
+      <nav class="sidebar__nav" aria-label="Dashboard navigation">
+        <span class="sidebar__section-label">Main</span>
+        <a href="index.html" class="sidebar__link">
+          <span class="icon icon--dashboard" style="--icon-size: 20px" aria-hidden="true"></span>
+          Dashboard
+        </a>
+        <a href="analytics.html" class="sidebar__link">
+          <span class="icon icon--analytics" style="--icon-size: 20px" aria-hidden="true"></span>
+          Analytics
+        </a>
+        <a href="customers.html" class="sidebar__link">
+          <span class="icon icon--customers" style="--icon-size: 20px" aria-hidden="true"></span>
+          Customers
+        </a>
+        <a href="projects.html" class="sidebar__link">
+          <span class="icon icon--projects" style="--icon-size: 20px" aria-hidden="true"></span>
+          Projects
+        </a>
+        <a href="invoices.html" class="sidebar__link sidebar__link--active" aria-current="page">
+          <span class="icon icon--invoices" style="--icon-size: 20px" aria-hidden="true"></span>
+          Invoices
+        </a>
+        <span class="sidebar__section-label">Insights</span>
+        <a href="reports.html" class="sidebar__link">
+          <span class="icon icon--reports" style="--icon-size: 20px" aria-hidden="true"></span>
+          Reports
+        </a>
+        <a href="calendar.html" class="sidebar__link">
+          <span class="icon icon--calendar" style="--icon-size: 20px" aria-hidden="true"></span>
+          Calendar
+        </a>
+        <a href="messages.html" class="sidebar__link">
+          <span class="icon icon--messages" style="--icon-size: 20px" aria-hidden="true"></span>
+          Messages
+        </a>
+        <a href="notifications.html" class="sidebar__link">
+          <span class="icon icon--notifications" style="--icon-size: 20px" aria-hidden="true"></span>
+          Notifications
+        </a>
+        <a href="team.html" class="sidebar__link">
+          <span class="icon icon--team" style="--icon-size: 20px" aria-hidden="true"></span>
+          Team
+        </a>
+        <a href="files.html" class="sidebar__link">
+          <span class="icon icon--files" style="--icon-size: 20px" aria-hidden="true"></span>
+          Files
+        </a>
+        <span class="sidebar__section-label">System</span>
+        <a href="settings.html" class="sidebar__link">
+          <span class="icon icon--settings" style="--icon-size: 20px" aria-hidden="true"></span>
+          Settings
+        </a>
+        <a href="help.html" class="sidebar__link">
+          <span class="icon icon--help" style="--icon-size: 20px" aria-hidden="true"></span>
+          Help
+        </a>
+        <div class="theme-switch theme-switch--sidebar" role="radiogroup" aria-label="Color theme">
+          <label for="theme-light" class="theme-switch__btn">
+            <span class="icon icon--sun" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Light</span>
+          </label>
+          <label for="theme-dark" class="theme-switch__btn">
+            <span class="icon icon--moon" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Dark</span>
+          </label>
+        </div>
+        <a href="index.html" class="sidebar__link sidebar__link--logout">
+          <span class="icon icon--logout" style="--icon-size: 20px" aria-hidden="true"></span>
+          Log Out
+        </a>
+      </nav>
+      <div class="sidebar__footer"><p>InsightBoard v1.0.0</p></div>
+    </aside>
+
+    <a href="#" class="sidebar-overlay" aria-hidden="true" tabindex="-1"></a>
+
+    <header class="topnav" role="banner">
+      <div class="topnav__left">
+        <a href="#sidebar" class="topnav__menu-toggle" aria-label="Open navigation menu">
+          <span class="icon icon--menu" style="--icon-size: 20px" aria-hidden="true"></span>
+        </a>
+        <nav class="topnav__breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Workspace</a>
+          <span class="topnav__breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="topnav__breadcrumb-current">Invoices</span>
+        </nav>
+        <div class="topnav__search" role="search">
+          <span class="icon icon--search topnav__search-icon" style="--icon-size: 18px" aria-hidden="true"></span>
+          <label for="search" class="sr-only">Search dashboard</label>
+          <input type="search" id="search" class="topnav__search-input" placeholder="Search metrics, reports, team…" autocomplete="off">
+        </div>
+      </div>
+      <div class="topnav__right">
+        <time class="topnav__date" datetime="2026-07-08">Wednesday, July 8, 2026</time>
+        <div class="topnav__workspace" aria-label="Current workspace">
+          <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light" width="20" height="20">
+          <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark" width="20" height="20">
+          <span>NovaScale</span>
+        </div>
+        <div class="theme-switch" role="radiogroup" aria-label="Color theme">
+          <label for="theme-light" class="theme-switch__btn">
+            <span class="icon icon--sun" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Light</span>
+          </label>
+          <label for="theme-dark" class="theme-switch__btn">
+            <span class="icon icon--moon" style="--icon-size: 16px" aria-hidden="true"></span>
+            <span>Dark</span>
+          </label>
+        </div>
+        <a href="notifications.html" class="topnav__icon-btn topnav__icon-btn--notify" aria-label="Notifications, 3 unread">
+          <span class="icon icon--notifications" style="--icon-size: 20px" aria-hidden="true"></span>
+          <span class="topnav__badge-dot" aria-hidden="true"></span>
+        </a>
+        <a href="messages.html" class="topnav__icon-btn" aria-label="Messages">
+          <span class="icon icon--messages" style="--icon-size: 20px" aria-hidden="true"></span>
+        </a>
+        <div class="topnav__profile" role="group" aria-label="User profile">
+          <div class="topnav__avatar" aria-hidden="true">MR</div>
+          <div class="topnav__profile-info">
+            <div class="topnav__profile-name">Maya Rivera</div>
+            <div class="topnav__profile-role">Product Lead</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="main-content">
+      <div class="main__inner">
+
+        <section class="page-hero" aria-labelledby="page-heading">
+          <div>
+            <h1 class="page-hero__title" id="page-heading">Invoices</h1>
+            <p class="page-hero__subtitle">Track billing history, payment status, and outstanding balances.</p>
+          </div>
+        </section>
+        <div class="table-wrapper table-card"><table class="data-table"><caption class="sr-only">All invoices</caption><thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Amount</th></tr></thead><tbody>
+          <tr><td>INV-2026-0742</td><td><div class="data-table__user"><div class="data-table__avatar" aria-hidden="true">NS</div><span>NovaScale</span></div></td><td><time datetime="2026-07-01">Jul 1</time></td><td><time datetime="2026-07-31">Jul 31</time></td><td><span class="badge badge--success">Paid</span></td><td class="data-table__amount">$12,400</td></tr>
+          <tr><td>INV-2026-0741</td><td><div class="data-table__user"><div class="data-table__avatar" aria-hidden="true">SK</div><span>Sarah Kim</span></div></td><td><time datetime="2026-06-01">Jun 1</time></td><td><time datetime="2026-06-30">Jun 30</time></td><td><span class="badge badge--success">Paid</span></td><td class="data-table__amount">$4,280</td></tr>
+          <tr><td>INV-2026-0740</td><td><div class="data-table__user"><div class="data-table__avatar" aria-hidden="true">JL</div><span>James Liu</span></div></td><td><time datetime="2026-05-01">May 1</time></td><td><time datetime="2026-05-31">May 31</time></td><td><span class="badge badge--success">Paid</span></td><td class="data-table__amount">$1,890</td></tr>
+          <tr><td>INV-2026-0739</td><td><div class="data-table__user"><div class="data-table__avatar" aria-hidden="true">RC</div><span>Ryan Cooper</span></div></td><td><time datetime="2026-04-01">Apr 1</time></td><td><time datetime="2026-04-30">Apr 30</time></td><td><span class="badge badge--warning">Overdue</span></td><td class="data-table__amount">$9,780</td></tr>
+          <tr><td>INV-2026-0738</td><td><div class="data-table__user"><div class="data-table__avatar" aria-hidden="true">AP</div><span>Amara Patel</span></div></td><td><time datetime="2026-03-01">Mar 1</time></td><td><time datetime="2026-03-31">Mar 31</time></td><td><span class="badge badge--info">Pending</span></td><td class="data-table__amount">$299</td></tr>
+        </tbody></table>
+        <nav class="pagination" aria-label="Invoices pagination"><span class="pagination__info">Showing 1–5 of 742</span><div class="pagination__controls"><span class="pagination__btn pagination__btn--active">1</span><a href="#" class="pagination__btn">2</a><a href="#" class="pagination__btn">Next →</a></div></nav></div>
+        <footer class="site-footer" role="contentinfo">
+          <div class="site-footer__inner">
+            <div class="site-footer__top">
+              <div class="flex items-center gap-3">
+                <img src="assets/logo/insightboard-logo.svg" alt="" class="logo logo--light" width="28" height="28">
+                <img src="assets/logo/insightboard-logo-dark.svg" alt="" class="logo logo--dark" width="28" height="28">
+                <span class="font-semibold">InsightBoard</span>
+              </div>
+              <nav class="site-footer__nav" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="docs/">Documentation</a>
+                <a href="help.html">Help</a>
+                <a href="settings.html">Settings</a>
+              </nav>
+            </div>
+            <div class="site-footer__bottom">
+              <p>© 2026 InsightBoard. Made by <a href="https://roboticela.com">Roboticela</a>. All rights reserved.</p>
+              <span class="site-footer__version">v1.0.0</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

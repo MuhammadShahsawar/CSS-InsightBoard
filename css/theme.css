@@ -1,0 +1,254 @@
+/* ==========================================================================
+   InsightBoard — Light & Dark Theme
+   CSS-only theme switching via radio inputs + prefers-color-scheme
+   ========================================================================== */
+
+/* Theme toggle inputs — visually hidden, first in body */
+.theme-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Light theme (explicit default)
+   -------------------------------------------------------------------------- */
+
+:root,
+html:has(#theme-light:checked) {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-surface-secondary: #f5f5f5;
+  --color-border: #e5e7eb;
+  --color-primary: #111827;
+  --color-secondary: #4b5563;
+  --color-muted: #6b7280;
+  --color-on-primary: #ffffff;
+
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
+
+  --color-hover-border: #d1d5db;
+  --color-overlay: rgba(17, 24, 39, 0.4);
+  --color-activity-low: #dbeafe;
+  --color-activity-mid: #93c5fd;
+  --color-logout-hover: #fef2f2;
+
+  --meta-theme-color: #111827;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme — system preference (when no manual override)
+   -------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) {
+  color-scheme: dark;
+
+  --color-bg: #0c0f14;
+  --color-surface: #141820;
+  --color-surface-secondary: #1c2230;
+  --color-border: #2a3344;
+  --color-primary: #f3f4f6;
+  --color-secondary: #c4c9d4;
+  --color-muted: #8b93a7;
+  --color-on-primary: #0c0f14;
+
+  --color-success-bg: #0f2918;
+  --color-success-border: #166534;
+  --color-warning-bg: #2a1f08;
+  --color-warning-border: #92400e;
+  --color-danger-bg: #2a1010;
+  --color-danger-border: #991b1b;
+  --color-info-bg: #0f1a2e;
+  --color-info-border: #1e40af;
+
+  --color-hover-border: #3d4a63;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-activity-low: #1e3a5f;
+  --color-activity-mid: #2563eb;
+  --color-logout-hover: #2a1010;
+
+  --meta-theme-color: #0c0f14;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme — manual override
+   -------------------------------------------------------------------------- */
+
+html:has(#theme-dark:checked) {
+  color-scheme: dark;
+
+  --color-bg: #0c0f14;
+  --color-surface: #141820;
+  --color-surface-secondary: #1c2230;
+  --color-border: #2a3344;
+  --color-primary: #f3f4f6;
+  --color-secondary: #c4c9d4;
+  --color-muted: #8b93a7;
+  --color-on-primary: #0c0f14;
+
+  --color-success-bg: #0f2918;
+  --color-success-border: #166534;
+  --color-warning-bg: #2a1f08;
+  --color-warning-border: #92400e;
+  --color-danger-bg: #2a1010;
+  --color-danger-border: #991b1b;
+  --color-info-bg: #0f1a2e;
+  --color-info-border: #1e40af;
+
+  --color-hover-border: #3d4a63;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-activity-low: #1e3a5f;
+  --color-activity-mid: #2563eb;
+  --color-logout-hover: #2a1010;
+
+  --meta-theme-color: #0c0f14;
+}
+
+/* --------------------------------------------------------------------------
+   Theme switcher UI
+   -------------------------------------------------------------------------- */
+
+.theme-switch {
+  display: none;
+  align-items: center;
+  border: var(--border);
+  border-radius: var(--radius-button);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.theme-switch__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.theme-switch__btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-secondary);
+}
+
+.theme-switch__btn .icon {
+  --icon-size: 16px;
+}
+
+#theme-light:checked ~ .app .theme-switch__btn[for="theme-light"],
+#theme-dark:checked ~ .app .theme-switch__btn[for="theme-dark"] {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-primary);
+}
+
+/* Highlight active when following system preference */
+@media (prefers-color-scheme: light) {
+  :root:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) #theme-light ~ .app .theme-switch__btn[for="theme-light"] {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-primary);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) #theme-dark ~ .app .theme-switch__btn[for="theme-dark"] {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-primary);
+  }
+}
+
+/* Theme label text in compact mode */
+.theme-switch__label-light,
+.theme-switch__label-dark {
+  display: none;
+}
+
+html:has(#theme-light:checked) .theme-switch__label-light,
+html:has(#theme-dark:checked) .theme-switch__label-dark {
+  display: inline;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) .theme-switch__label-light {
+  display: inline;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) .theme-switch__label-dark {
+  display: inline;
+  }
+}
+
+/* Smooth theme transitions */
+body,
+.sidebar,
+.topnav,
+.main,
+.card,
+.stat-card,
+.project-card,
+.team-card,
+.data-table tbody tr,
+.btn,
+.topnav__search-input,
+.badge {
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .sidebar,
+  .topnav,
+  .main,
+  .card,
+  .stat-card,
+  .project-card,
+  .team-card,
+  .data-table tbody tr,
+  .btn,
+  .topnav__search-input,
+  .badge {
+  transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .theme-switch:not(.theme-switch--sidebar) {
+  display: flex;
+  }
+}
+
+/* Mobile theme switch in sidebar */
+.theme-switch--sidebar {
+  display: none;
+  margin: var(--space-4);
+  width: calc(100% - var(--space-8));
+}
+
+@media (max-width: 767px) {
+  .theme-switch--sidebar {
+  display: flex;
+  }
+}

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   InsightBoard — Theme-Aware Icons
+   CSS mask icons inherit currentColor for light/dark mode
+   ========================================================================== */
+
+.icon {
+  display: block;
+  width: var(--icon-size, 20px);
+  height: var(--icon-size, 20px);
+  flex-shrink: 0;
+  background-color: currentColor;
+  color: var(--color-secondary);
+  mask-image: var(--icon-mask);
+  -webkit-mask-image: var(--icon-mask);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+/* Navigation icons */
+.sidebar__link .icon {
+  color: var(--color-secondary);
+}
+
+.sidebar__link:hover .icon,
+.sidebar__link--active .icon {
+  color: var(--color-primary);
+}
+
+.sidebar__link--logout .icon {
+  color: var(--color-danger);
+}
+
+.sidebar__link--logout:hover .icon {
+  color: var(--color-danger);
+}
+
+/* Top navigation icons */
+.topnav__icon-btn .icon,
+.topnav__menu-toggle .icon {
+  color: var(--color-secondary);
+}
+
+.topnav__icon-btn:hover .icon,
+.topnav__menu-toggle:hover .icon {
+  color: var(--color-primary);
+}
+
+.topnav__search-icon.icon {
+  color: var(--color-muted);
+}
+
+.theme-switch__btn .icon {
+  color: inherit;
+}
+
+.stat-card__icon .icon {
+  color: var(--color-info);
+}
+
+/* Icon mask sources */
+.icon--dashboard { --icon-mask: url("../assets/icons/dashboard.svg"); }
+.icon--analytics { --icon-mask: url("../assets/icons/analytics.svg"); }
+.icon--customers { --icon-mask: url("../assets/icons/customers.svg"); }
+.icon--projects { --icon-mask: url("../assets/icons/projects.svg"); }
+.icon--invoices { --icon-mask: url("../assets/icons/invoices.svg"); }
+.icon--reports { --icon-mask: url("../assets/icons/reports.svg"); }
+.icon--calendar { --icon-mask: url("../assets/icons/calendar.svg"); }
+.icon--messages { --icon-mask: url("../assets/icons/messages.svg"); }
+.icon--notifications { --icon-mask: url("../assets/icons/notifications.svg"); }
+.icon--team { --icon-mask: url("../assets/icons/team.svg"); }
+.icon--files { --icon-mask: url("../assets/icons/files.svg"); }
+.icon--settings { --icon-mask: url("../assets/icons/settings.svg"); }
+.icon--help { --icon-mask: url("../assets/icons/help.svg"); }
+.icon--logout { --icon-mask: url("../assets/icons/logout.svg"); }
+.icon--menu { --icon-mask: url("../assets/icons/menu.svg"); }
+.icon--search { --icon-mask: url("../assets/icons/search.svg"); }
+.icon--sun { --icon-mask: url("../assets/icons/sun.svg"); }
+.icon--moon { --icon-mask: url("../assets/icons/moon.svg"); }
+.icon--stat-revenue { --icon-mask: url("../assets/icons/stat-revenue.svg"); }
+
+/* Logo — theme variants */
+.logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.logo--dark {
+  display: none;
+}
+
+html:has(#theme-dark:checked) .logo--light {
+  display: none;
+}
+
+html:has(#theme-dark:checked) .logo--dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) .logo--light {
+  display: none;
+  }
+
+  html:not(:has(#theme-light:checked)):not(:has(#theme-dark:checked)) .logo--dark {
+  display: block;
+  }
+}
+
+html:has(#theme-light:checked) .logo--light {
+  display: block;
+}
+
+html:has(#theme-light:checked) .logo--dark {
+  display: none;
+}
+
+.topnav__workspace .logo,
+.topnav__workspace .logo--dark,
+.topnav__workspace .logo--light {
+  width: 20px;
+  height: 20px;
+}
+
+.site-footer .logo {
+  width: 28px;
+  height: 28px;
+}

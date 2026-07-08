@@ -1,0 +1,138 @@
+/* ==========================================================================
+   InsightBoard — Animations & Micro-interactions
+   Subtle CSS-only motion; respects prefers-reduced-motion
+   ========================================================================== */
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from {
+  width: 0;
+  }
+  to {
+  width: var(--progress, 100%);
+  }
+}
+
+/* Chart bar grow animation */
+@keyframes bar-grow {
+  from {
+  transform: scaleY(0);
+  }
+  to {
+  transform: scaleY(1);
+  }
+}
+
+/* Chart line reveal */
+@keyframes line-reveal {
+  from {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  }
+  to {
+  opacity: 1;
+  transform: scaleX(1);
+  }
+}
+
+/* Donut segment reveal */
+@keyframes donut-reveal {
+  from {
+  opacity: 0;
+  transform: rotate(var(--rotation, 0deg)) scale(0.8);
+  }
+  to {
+  opacity: 1;
+  transform: rotate(var(--rotation, 0deg)) scale(1);
+  }
+}
+
+/* Gentle fade in for page sections */
+@keyframes fade-in-up {
+  from {
+  opacity: 0;
+  transform: translateY(8px);
+  }
+  to {
+  opacity: 1;
+  transform: translateY(0);
+  }
+}
+
+/* Apply animations */
+.stat-card,
+.chart-card,
+.table-card,
+.project-card,
+.task-card,
+.team-card,
+.storage-card,
+.timeline-item {
+  animation: fade-in-up 0.5s ease backwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.1s; }
+.stat-card:nth-child(3) { animation-delay: 0.15s; }
+.stat-card:nth-child(4) { animation-delay: 0.2s; }
+.stat-card:nth-child(5) { animation-delay: 0.25s; }
+.stat-card:nth-child(6) { animation-delay: 0.3s; }
+.stat-card:nth-child(7) { animation-delay: 0.35s; }
+.stat-card:nth-child(8) { animation-delay: 0.4s; }
+.stat-card:nth-child(9) { animation-delay: 0.45s; }
+.stat-card:nth-child(10) { animation-delay: 0.5s; }
+.stat-card:nth-child(11) { animation-delay: 0.55s; }
+.stat-card:nth-child(12) { animation-delay: 0.6s; }
+
+.progress-bar__fill {
+  animation: progress-fill 1s ease forwards;
+}
+
+.bar-chart__bar {
+  transform-origin: bottom center;
+  animation: bar-grow 0.8s ease backwards;
+}
+
+.bar-chart__bar:nth-child(1) { animation-delay: 0.1s; }
+.bar-chart__bar:nth-child(2) { animation-delay: 0.15s; }
+.bar-chart__bar:nth-child(3) { animation-delay: 0.2s; }
+.bar-chart__bar:nth-child(4) { animation-delay: 0.25s; }
+.bar-chart__bar:nth-child(5) { animation-delay: 0.3s; }
+.bar-chart__bar:nth-child(6) { animation-delay: 0.35s; }
+.bar-chart__bar:nth-child(7) { animation-delay: 0.4s; }
+
+.line-chart__line {
+  animation: line-reveal 1s ease backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  }
+
+  .stat-card,
+  .chart-card,
+  .table-card,
+  .project-card,
+  .task-card,
+  .team-card,
+  .storage-card,
+  .timeline-item {
+  animation: none;
+  }
+
+  .progress-bar__fill {
+  width: var(--progress, 100%);
+  animation: none;
+  }
+
+  .bar-chart__bar {
+  animation: none;
+  transform: none;
+  }
+}
